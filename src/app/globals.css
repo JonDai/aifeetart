@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Cyber Boudoir Color Palette */
+  --onyx: #111827;
+  --charcoal: #1F2937;
+  --electric-amethyst: #D946EF;
+  --ghost-white: #E5E7EB;
+  --silver: #9CA3AF;
+  
+  /* CSS Variables for Tailwind */
+  --background: var(--onyx);
+  --foreground: var(--ghost-white);
+  --card: var(--charcoal);
+  --card-foreground: var(--ghost-white);
+  --primary: var(--electric-amethyst);
+  --primary-foreground: #ffffff;
+  --secondary: var(--silver);
+  --secondary-foreground: var(--ghost-white);
+  --muted: var(--charcoal);
+  --muted-foreground: var(--silver);
+  --accent: var(--electric-amethyst);
+  --accent-foreground: #ffffff;
+  --border: var(--charcoal);
+  --input: var(--charcoal);
+  --ring: var(--electric-amethyst);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-heading: var(--font-lora), serif;
+  --font-body: var(--font-inter), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Typography Classes */
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Custom Glow Effects */
+.glow-amethyst {
+  box-shadow: 0 0 25px rgba(217, 70, 239, 0.6);
+}
+
+.glow-amethyst-subtle {
+  box-shadow: 0 0 15px rgba(217, 70, 239, 0.3);
+}
+
+/* Smooth Transitions */
+.transition-glow {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--silver);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--electric-amethyst);
+}
+
+/* Focus Ring */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-fuchsia-500 focus:ring-offset-2 focus:ring-offset-gray-900;
+}
+
+/* Animation Keyframes */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(217, 70, 239, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(217, 70, 239, 0.6);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
 }
